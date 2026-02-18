@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="weather-overlay" class="weather-overlay" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Habit Garden</h1>
+      <p class="subtitle">Grow gentle routines with one daily tap.</p>
+    </header>
+
+    <section class="panel add-panel" aria-labelledby="add-habit-heading">
+      <h2 id="add-habit-heading">Add a Habit</h2>
+      <form id="habit-form" class="habit-form" autocomplete="off" novalidate>
+        <div class="form-field">
+          <label for="habit-name">Habit name</label>
+          <input id="habit-name" name="habitName" type="text" maxlength="42" placeholder="Morning reading">
+        </div>
+        <div class="form-field">
+          <label for="habit-type">Plant type</label>
+          <select id="habit-type" name="habitType">
+            <option value="bloom">Bloom</option>
+            <option value="fern">Fern</option>
+            <option value="succulent">Succulent</option>
+            <option value="bonsai">Bonsai</option>
+          </select>
+        </div>
+        <button id="add-habit-btn" type="submit">Plant Habit</button>
+      </form>
+    </section>
+
+    <section class="panel garden-panel" aria-labelledby="garden-heading">
+      <div class="garden-heading-row">
+        <h2 id="garden-heading">Your Garden</h2>
+        <div class="header-actions">
+          <button id="snapshot-garden" class="soft-button" type="button">Snapshot PNG</button>
+          <button id="export-backup" class="soft-button" type="button">Backup JSON</button>
+          <label class="soft-button file-input-button" for="import-backup">Restore JSON</label>
+          <input id="import-backup" type="file" accept="application/json,.json">
+          <button id="shuffle-garden" class="soft-button" type="button">Shuffle</button>
+          <button id="reset-garden" class="ghost-button" type="button">Reset Garden</button>
+        </div>
+      </div>
+
+      <div class="garden-tools">
+        <div class="form-field">
+          <label for="habit-search">Find habit</label>
+          <input id="habit-search" type="text" placeholder="Search by name or note">
+        </div>
+        <div class="form-field">
+          <label for="type-filter">Plant filter</label>
+          <select id="type-filter">
+            <option value="all">All plants</option>
+            <option value="bloom">Bloom</option>
+            <option value="fern">Fern</option>
+            <option value="succulent">Succulent</option>
+            <option value="bonsai">Bonsai</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="drag-hint">Tip: drag any habit card to rearrange your garden.</p>
+      <p id="app-message" class="app-message" aria-live="polite"></p>
+
+      <div id="garden-grid" class="garden-grid"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>Plant your first habit to begin the garden.</p>
+      </div>
+    </section>
+
+    <section class="panel detail-panel" aria-labelledby="detail-heading">
+      <div class="detail-top">
+        <h2 id="detail-heading">Habit Journal</h2>
+        <p class="detail-subtitle">Select a plant to edit its details and see care logs.</p>
+      </div>
+
+      <div id="detail-empty" class="detail-empty">
+        Pick any plant card and open its journal.
+      </div>
+
+      <div id="detail-content" class="detail-content" hidden>
+        <div class="detail-title-row">
+          <h3 id="detail-name"></h3>
+          <button id="clear-log" class="ghost-button danger-soft" type="button">Clear Log</button>
+        </div>
+
+        <form id="detail-form" class="detail-form" autocomplete="off" novalidate>
+          <input id="detail-id" type="hidden">
+          <div class="form-field">
+            <label for="detail-habit-name">Habit name</label>
+            <input id="detail-habit-name" type="text" maxlength="42">
+          </div>
+          <div class="form-field">
+            <label for="detail-habit-type">Plant type</label>
+            <select id="detail-habit-type">
+              <option value="bloom">Bloom</option>
+              <option value="fern">Fern</option>
+              <option value="succulent">Succulent</option>
+              <option value="bonsai">Bonsai</option>
+            </select>
+          </div>
+          <div class="form-field note-field">
+            <label for="detail-habit-note">Reflection</label>
+            <textarea id="detail-habit-note" rows="3" maxlength="140" placeholder="Why this habit matters to you"></textarea>
+          </div>
+          <button type="submit">Save Habit Details</button>
+        </form>
+
+        <div class="log-wrap" aria-live="polite">
+          <h4>Care Log</h4>
+          <ul id="care-log-list" class="care-log-list"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
